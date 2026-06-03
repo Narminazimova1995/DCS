@@ -1,0 +1,44 @@
+{
+  "name": "admin.palet",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons": "^0.0.11",
+    "apexcharts": "^3.35.0",
+    "axios": "^0.27.2",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.1",
+    "dhtmlx-gantt": "^8.0.6",
+    "docx": "^7.0.0",
+    "element-plus": "^2.1.11",
+    "eslint": "^8.2.0",
+    "eslint-plugin-vue": "^8.1.1",
+    "express": "^5.1.0",
+    "file-saver": "^2.0.5",
+    "html2pdf.js": "^0.10.1",
+    "jquery": "^3.6.0",
+    "moment": "^2.29.1",
+    "sass": "^1.43.4",
+    "serialport": "^13.0.0",
+    "sweetalert2": "^11.23.0",
+    "vue": "^3.2.16",
+    "vue-outside-events": "^1.1.3",
+    "vue-router": "4",
+    "vue-tippy": "v6",
+    "vue3-apexcharts": "^1.4.1",
+    "vuex": "^4.0.2",
+    "ws": "^8.18.3",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "@tinymce/tinymce-vue": "^5.0.0",
+    "@vitejs/plugin-vue": "^2.3.1",
+    "@vue/compiler-sfc": "^3.2.22",
+    "vite": "^2.6.4"
+  }
+}
