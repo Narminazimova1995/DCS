@@ -846,20 +846,22 @@ export default {
         didOpen: () => Swal.showLoading(),
       });
 
-      const xmlData = await this.prepareBagPrint(bag);
-      if (!xmlData) return;
+      const txtData = await this.prepareBagPrint(bag);
+      if (!txtData) return;
+      console.log(txtData)
 
-      this.sendToDesktopApp({
-        type: 'printBag',
-        bagNo: bag.bagNo,
-        aeaText: xmlData
-      });
+      window.chrome.webview.postMessage(txtData);
+
+      // this.sendToDesktopApp({
+      //   type: 'printBag',
+      //   bagNo: bag.bagNo,
+      //   aeaText: xmlData
+      // });
     },
     async prepareBagPrint(bag) {
       try {
         const res = await agentService.getbagtagdata(bag.id);
         const result = res.data;
-
         if (!result.message) {
           Swal.fire({
             icon: 'error',
@@ -870,14 +872,13 @@ export default {
           });
           return null;
         }
-
         // Mesajın sonuna # əlavə edirik
         const printText = result.message.endsWith('#') ? result.message : result.message + '#';
         // # → \
-        const xmlData = printText.replace(/#/g, '\\');
-        console.log('🧾 Prepared XML Data:', xmlData);
+        // const xmlData = printText.replace(/#/g, '\\');
+        // console.log('🧾 Prepared XML Data:', xmlData);
 
-        return xmlData;
+        return printText;
       } catch (err) {
         console.error('❌ prepareBagPrint error:', err);
         Swal.fire({
@@ -893,7 +894,7 @@ export default {
         return null;
       }
     },
-// Desktop-a göndərən universal metod
+
     sendToDesktopApp(messageObj) {
       try {
         const json = JSON.stringify(messageObj);
