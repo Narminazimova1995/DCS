@@ -849,7 +849,7 @@ export default {
       const txtData = await this.prepareBagPrint(bag);
       if (!txtData) return;
       console.log(txtData)
-
+debugger
       window.chrome.webview.postMessage(txtData);
 
       // this.sendToDesktopApp({
